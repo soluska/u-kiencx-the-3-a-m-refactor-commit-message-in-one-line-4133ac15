@@ -4,13 +4,14 @@
 import os
 
 LINE = (
-    "refactor: renamed all 214 of Maya's variables while she slept, "
-    "including temp2, which production was quietly using as the admin "
-    "password; clearer now!"
+    "refactor: renamed Maya's 214 variables at 3 a.m. while she slept "
+    "— including temp2, which was production's admin password. "
+    "Nobody can log in. Much clearer!"
 )
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 160, f"entry must be 1-160 chars, got {len(LINE)}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
